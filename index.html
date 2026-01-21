@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SCORPION IPTV DISTRIBUTORS</title>
+  <meta name="description" content="واجهة احترافية للتواصل وطلب الباقات عبر تيليجرام + مساحة إعلانات." />
+
+  <style>
+    :root{
+      --bg:#070a10;
+      --panel: rgba(12, 16, 24, .68);
+      --panel2: rgba(12, 16, 24, .50);
+      --text:#f4f7ff;
+      --muted: rgba(244,247,255,.78);
+      --muted2: rgba(244,247,255,.58);
+      --line: rgba(244,247,255,.12);
+      --accent: #ffb36b;   /* مناسب لألوان الصورة */
+      --accent2:#ffd29e;
+      --ok:#2ee59d;
+      --shadow: 0 26px 90px rgba(0,0,0,.55);
+      --radius: 22px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Tahoma, Arial;
+      color:var(--text);
+      background: var(--bg);
+      overflow-x:hidden;
+    }
+
+    /* Background image + overlays (معدّل لزيادة وضوح النص) */
+    .bg{
+      position: fixed; inset: 0; z-index: -3;
+      background:
+        radial-gradient(1100px 700px at 15% -10%, rgba(255,179,107,.20), transparent 60%),
+        radial-gradient(900px 600px at 85% 10%, rgba(255,210,158,.14), transparent 55%),
+        linear-gradient(180deg, rgba(7,10,16,.55), rgba(7,10,16,.95)),
+        url("./bg.png") 65% 25% / cover no-repeat;
+      filter: saturate(1.05) contrast(1.05);
+      transform: scale(1.02);
+    }
+
+    /* subtle vignette for readability */
+    .vignette{
+      position: fixed; inset:0; z-index:-2;
+      background: radial-gradient(circle at 50% 45%, rgba(0,0,0,.05), rgba(0,0,0,.78) 78%);
+      pointer-events:none;
+    }
+
+    /* tiny grain */
+    .grain{
+      position: fixed; inset:0; z-index:-1;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");
+      opacity:.20;
+      mix-blend-mode: overlay;
+      pointer-events:none;
+    }
+
+    .wrap{max-width:1180px;margin:0 auto;padding:22px}
+
+    /* NAV */
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:12px; padding:14px 0 10px; flex-wrap:wrap;
+    }
+    .brand{display:flex; align-items:center; gap:12px; font-weight:900; letter-spacing:.2px}
+    .logo{
+      width:44px; height:44px; border-radius:16px;
+      display:grid; place-items:center;
+      border:1px solid var(--line);
+      background: linear-gradient(135deg, rgba(255,179,107,.18), rgba(255,210,158,.10));
+      box-shadow: 0 18px 50px rgba(255,179,107,.10);
+    }
+    .navlinks{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+    .navlinks a{
+      text-decoration:none; color:var(--muted);
+      padding:10px 12px; border-radius:14px;
+      border:1px solid transparent; transition:.18s ease;
+      background: transparent;
+    }
+    .navlinks a:hover{
+      border-color:var(--line);
+      background:rgba(255,255,255,.04);
+      color:var(--text);
+      transform: translateY(-1px);
+    }
+
+    /* Buttons */
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center; gap:10px;
+      padding:12px 14px; border-radius:16px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      color:var(--text); text-decoration:none;
+      transition:.18s ease;
+      box-shadow: 0 10px 40px rgba(0,0,0,.18);
+      white-space: nowrap;
+    }
+    .btn:hover{transform:translateY(-1px);border-color:rgba(255,179,107,.35)}
+    .btn.primary{
+      border-color: rgba(255,179,107,.55);
+      background: linear-gradient(180deg, rgba(255,179,107,.22), rgba(255,179,107,.08));
+    }
+    .btn.pill{border-radius:999px;padding-inline:16px}
+
+    /* Layout */
+    .grid{
+      display:grid;
+      grid-template-columns: 1.35fr .65fr;
+      gap:14px;
+      margin-top: 10px;
+    }
+    @media (max-width:980px){ .grid{grid-template-columns:1fr} }
+
+    .card{
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+      padding: 18px;
+    }
+    .card.soft{ background: var(--panel2); }
+
+    .hero{ position:relative; overflow:hidden; padding:20px; }
+    .hero:before{
+      content:"";
+      position:absolute; inset:-60px auto auto -60px;
+      width:300px;height:300px;
+      background: radial-gradient(circle at 30% 30%, rgba(255,179,107,.25), transparent 60%);
+      filter: blur(18px);
+      opacity:.85;
+      pointer-events:none;
+    }
+
+    .badge{
+      display:inline-flex; gap:10px; align-items:center;
+      padding:8px 12px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    h1{ margin:14px 0 10px; font-size:44px; line-height:1.1; letter-spacing:.2px; }
+    @media (max-width:520px){ h1{font-size:30px} }
+    p{ margin:0 0 14px; color:var(--muted); line-height:1.95; font-size:15px; }
+    .cta{ display:flex; flex-wrap:wrap; gap:10px; margin-top: 12px; }
+
+    .stats{
+      display:grid; grid-template-columns: repeat(3,1fr);
+      gap:10px; margin-top: 14px;
+    }
+    @media (max-width:650px){ .stats{grid-template-columns:1fr} }
+    .stat{
+      border:1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255,255,255,.03);
+      padding: 12px;
+    }
+    .stat b{display:block;font-size:16px}
+    .stat span{color:var(--muted2);font-size:13px}
+
+    /* Features */
+    .features{
+      display:grid; grid-template-columns: repeat(3, 1fr);
+      gap:12px; margin-top: 12px;
+    }
+    @media (max-width:980px){ .features{grid-template-columns:1fr} }
+    .feat{
+      border:1px solid var(--line);
+      border-radius: 20px;
+      background: rgba(255,255,255,.03);
+      padding: 14px;
+    }
+    .feat h3{margin:0 0 6px;font-size:16px}
+    .feat p{margin:0;color:var(--muted2)}
+
+    /* Pricing */
+    .sectionTitle{
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+      margin: 12px 0 10px;
+    }
+    .sectionTitle h2{margin:0;font-size:18px}
+    .divider{height:1px;background:var(--line);margin:12px 0}
+
+    .pricing{
+      display:grid; grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    @media (max-width:980px){ .pricing{grid-template-columns:1fr} }
+    .plan{
+      border:1px solid var(--line);
+      border-radius: 22px;
+      background: rgba(255,255,255,.03);
+      padding: 16px;
+      position: relative;
+      overflow:hidden;
+    }
+    .plan.reco{
+      border-color: rgba(255,179,107,.55);
+      box-shadow: 0 0 0 1px rgba(255,179,107,.14), 0 18px 60px rgba(0,0,0,.35);
+    }
+    .tag{
+      position:absolute; top:14px; left:14px;
+      font-size:12px;
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid rgba(255,179,107,.45);
+      background: rgba(255,179,107,.12);
+    }
+    .plan h3{margin:0 0 6px;font-size:17px}
+    .price{font-size:34px;font-weight:950;margin:10px 0 6px}
+    .price small{font-size:12px;color:var(--muted2);font-weight:700}
+    ul{margin:10px 0 0;padding:0 18px 0 0;color:var(--muted)}
+    li{margin:8px 0;line-height:1.7}
+    .ok{color:var(--ok);font-weight:900}
+
+    /* Ads */
+    .adBox{
+      border:1px dashed rgba(244,247,255,.28);
+      border-radius: 22px;
+      background: rgba(255,255,255,.02);
+      padding: 14px;
+      min-height: 140px;
+      display:grid;
+      place-items:center;
+      text-align:center;
+    }
+    .adBox b{display:block;margin-bottom:6px}
+    .adBox span{color:var(--muted2);font-size:13px}
+
+    /* Sidebar items */
+    .sideStack{display:flex;flex-direction:column;gap:12px}
+    .mini{
+      display:flex; gap:10px; align-items:flex-start;
+      padding:12px;
+      border:1px solid var(--line);
+      border-radius:18px;
+      background: rgba(255,255,255,.03);
+    }
+    .mini strong{display:block;font-size:14px}
+    .mini span{color:var(--muted2);font-size:13px;line-height:1.6}
+
+    .footer{
+      margin-top: 14px;
+      color: var(--muted2);
+      font-size: 13px;
+      opacity:.9;
+      padding-bottom: 30px;
+    }
+
+    .floating{
+      position: fixed;
+      left: 16px;
+      bottom: 16px;
+      z-index: 50;
+      display:flex;
+      gap:10px;
+    }
+
+    .tiny{font-size:12px;color:var(--muted2)}
+  </style>
+</head>
+
+<body>
+  <div class="bg"></div>
+  <div class="vignette"></div>
+  <div class="grain"></div>
+
+  <div class="wrap">
+    <header class="nav">
+      <div class="brand">
+        <div class="logo">🦂</div>
+        <div>
+          <div style="font-size:14px;opacity:.85">SCORPION</div>
+          <div style="font-size:16px;font-weight:900">IPTV DISTRIBUTORS</div>
+        </div>
+      </div>
+
+      <nav class="navlinks">
+        <a href="#features">المميزات</a>
+        <a href="#pricing">الباقات</a>
+        <a href="#ads">إعلانات</a>
+        <a href="#contact">تواصل</a>
+        <a class="btn pill primary" href="https://t.me/Scorpion_Iptv_Distributors" target="_blank" rel="noreferrer">تيليجرام</a>
+      </nav>
+    </header>
+
+    <main class="grid">
+      <!-- MAIN -->
+      <section>
+        <div class="card hero">
+          <div class="badge">✨ واجهة Premium • نشر مجاني Cloudflare Pages • الدفع عبر تيليجرام</div>
+          <h1>صفحة احترافية جدًا<br/>للعرض والطلبات</h1>
+          <p>
+            اطلب الباقات والتفاصيل والدفع عن طريق التواصل المباشر عبر تيليجرام.
+          </p>
+
+          <div class="cta">
+            <a class="btn primary" href="#pricing">شوف الباقات</a>
+            <a class="btn" href="#contact">اطلب / تواصل</a>
+            <a class="btn" href="#ads">منطقة الإعلانات</a>
+            <a class="btn" href="https://t.me/Scorpion_Iptv_Distributors" target="_blank" rel="noreferrer">فتح تيليجرام</a>
+          </div>
+
+          <div class="stats">
+            <div class="stat"><b>تواصل سريع</b><span>تيليجرام مباشر</span></div>
+            <div class="stat"><b>باقات مرنة</b><span>شخصي / موزعين</span></div>
+            <div class="stat"><b>واجهة للإعلانات</b><span>بنرات + سايدبار</span></div>
+          </div>
+        </div>
+
+        <div id="features" class="features">
+          <div class="feat"><h3>تصميم فخم</h3><p>ستايل زجاجي + تباين قوي + مناسب للموبايل.</p></div>
+          <div class="feat"><h3>CTA واضح</h3><p>زر تيليجرام في أعلى وأسفل + زر ثابت.</p></div>
+          <div class="feat"><h3>أماكن إعلانات</h3><p>مستطيلات جاهزة لبنرات أو أكواد.</p></div>
+        </div>
+
+        <div class="card" id="pricing" style="margin-top:12px">
+          <div class="sectionTitle">
+            <h2>الباقات</h2>
+            <span class="tiny">عدّل الأسعار والميزات في دقيقتين</span>
+          </div>
+          <div class="divider"></div>
+
+          <div class="pricing">
+            <div class="plan">
+              <h3>Starter</h3>
+              <div class="price">— <small>/ شهر</small></div>
+              <ul>
+                <li><span class="ok">✔</span> مناسب للتجربة</li>
+                <li><span class="ok">✔</span> دعم أساسي</li>
+                <li><span class="ok">✔</span> تفعيل سريع</li>
+              </ul>
+              <div class="cta" style="margin-top:12px">
+                <a class="btn" href="https://t.me/Scorpion_Iptv_Distributors" target="_blank" rel="noreferrer">اطلب عبر تيليجرام</a>
+              </div>
+            </div>
+
+            <div class="plan reco">
+              <div class="tag">الأكثر طلبًا</div>
+              <h3>Pro</h3>
+              <div class="price">— <small>/ شهر</small></div>
+              <ul>
+                <li><span class="ok">✔</span> مناسب للاستخدام اليومي</li>
+                <li><span class="ok">✔</span> دعم أسرع</li>
+                <li><span class="ok">✔</span> خيارات أكثر حسب الباقة</li>
+              </ul>
+              <div class="cta" style="margin-top:12px">
+                <a class="btn primary" href="https://t.me/Scorpion_Iptv_Distributors" target="_blank" rel="noreferrer">اطلب عبر تيليجرام</a>
+              </div>
+            </div>
+
+            <div class="plan">
+              <h3>Reseller</h3>
+              <div class="price">— <small>/ شهر</small></div>
+              <ul>
+                <li><span class="ok">✔</span> مخصص للموزعين</li>
+                <li><span class="ok">✔</span> باقات مرنة</li>
+                <li><span class="ok">✔</span> دعم مُخصص</li>
+              </ul>
+              <div class="cta" style="margin-top:12px">
+                <a class="btn" href="https://t.me/Scorpion_Iptv_Distributors" target="_blank" rel="noreferrer">تواصل للموزعين</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" id="ads" style="margin-top:12px">
+          <div class="sectionTitle">
+            <h2>منطقة الإعلانات</h2>
+            <span class="tiny">بنرات/صور/أكواد</span>
+          </div>
+          <div class="divider"></div>
+
+          <div class="adBox" style="min-height:170px">
+            <div>
+              <b>Banner رئيسي</b>
+              <span>ضع هنا إعلان (مثلاً 970×250 أو 728×90)</span>
+            </div>
+          </div>
+
+          <div style="height:12px"></div>
+
+          <div class="features" style="grid-template-columns: 1fr 1fr;">
+            <div class="adBox"><div><b>إعلان 1</b><span>مثلاً 300×250</span></div></div>
+            <div class="adBox"><div><b>إعلان 2</b><span>مثلاً 300×250</span></div></div>
+          </div>
+        </div>
+
+        <div class="footer">
+          © <span id="y"></span> SCORPION IPTV DISTRIBUTORS
+        </div>
+      </section>
+
+      <!-- SIDEBAR -->
+      <aside class="sideStack">
+        <div class="card soft">
+          <div class="sectionTitle" style="margin:0 0 8px">
+            <h2 style="font-size:16px">الدفع والتواصل</h2>
+          </div>
+
+          <p style="margin-bottom:10px">
+            <b>طريقة الدفع:</b> عن طريق التواصل عبر تيليجرام فقط.
+          </p>
+
+          <div class="cta">
+            <a class="btn primary" href="https://t.me/Scorpion_Iptv_Distributors" target="_blank" rel="noreferrer">فتح تيليجرام</a>
+            <a class="btn" href="#pricing">الباقات</a>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="mini">
+            <div>💳</div>
+            <div>
+              <strong>طرق الدفع</strong>
+              <span>سيتم إضافة طرق الدفع بالتفصيل هنا — حالياً: عبر تيليجرام</span>
+            </div>
+          </div>
+
+          <div class="mini">
+            <div>📢</div>
+            <div>
+              <strong>إعلانات سريعة</strong>
+              <span>تقدر تحط عروض/خصومات/بنرات هنا.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card soft" id="contact">
+          <div class="sectionTitle" style="margin:0 0 8px">
+            <h2 style="font-size:16px">تواصل</h2>
+          </div>
+
+          <div class="adBox" style="min-height:140px; border-style:solid">
+            <div>
+              <b>إعلان جانبي (Sidebar)</b>
+              <span>مثلاً 300×600 أو 300×250</span>
+            </div>
+          </div>
+
+          <div style="height:12px"></div>
+
+          <div class="cta">
+            <a class="btn primary" href="https://t.me/Scorpion_Iptv_Distributors" target="_blank" rel="noreferrer">تيليجرام</a>
+            <a class="btn" href="#ads">الإعلانات</a>
+          </div>
+
+          <p class="tiny" style="margin-top:10px">
+            لو حابب نخلي النص أوضح أكثر، نزود التعتيم درجة بسيطة.
+          </p>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <div class="floating">
+    <a class="btn pill primary" href="https://t.me/Scorpion_Iptv_Distributors" target="_blank" rel="noreferrer">💬 تواصل تيليجرام</a>
+  </div>
+
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
